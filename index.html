@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>marron-rijst-app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --color-bg:#f7f3ee;--color-surface:#fbf8f4;--color-surface-2:#f1ebe4;--color-border:#d8cec3;
+      --color-text:#241f19;--color-muted:#6f665c;--color-primary:#7a3e1d;--color-secondary:#28584c;--color-accent:#c28b2c;
+      --shadow:0 14px 40px rgba(44,28,16,.10);--radius:22px;
+    }
+    [data-theme="dark"]{
+      --color-bg:#171411;--color-surface:#211d18;--color-surface-2:#2b251f;--color-border:#41372d;
+      --color-text:#f4ede6;--color-muted:#b8aa9b;--color-primary:#d79d61;--color-secondary:#79b8a4;--color-accent:#e6bc61;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:'Work Sans',sans-serif;line-height:1.6}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+    header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--color-bg) 86%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--color-border) 75%, transparent)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px;font-weight:700}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--color-primary),var(--color-accent));display:grid;place-items:center;color:#fff;font-family:'Instrument Serif',serif;font-size:24px;box-shadow:var(--shadow)}
+    .navlinks{display:flex;flex-wrap:wrap;gap:16px}.navlinks a{text-decoration:none;color:var(--color-text);font-size:14px}
+    .toggle{border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);padding:10px 14px;border-radius:999px;cursor:pointer}
+    .hero{padding:72px 0 36px;background:radial-gradient(circle at top right, color-mix(in srgb,var(--color-accent) 20%, transparent), transparent 30%), radial-gradient(circle at left center, color-mix(in srgb,var(--color-secondary) 18%, transparent), transparent 26%)}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--color-primary);font-weight:700}
+    h1,h2,h3{font-family:'Instrument Serif',serif;line-height:1.05;margin:0 0 14px}.hero h1{font-size:clamp(40px,7vw,88px);max-width:900px}
+    .lead{font-size:clamp(18px,2vw,24px);max-width:860px;color:var(--color-muted)}
+    .hero-grid,.grid-2,.grid-3{display:grid;gap:24px}.hero-grid{grid-template-columns:1.25fr .75fr;margin-top:34px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .metric{font-size:40px;font-weight:700;line-height:1}.metric-label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);margin-top:10px}
+    section{padding:34px 0}.section-title{font-size:clamp(30px,4vw,52px)} .section-intro{max-width:850px;color:var(--color-muted);margin-bottom:24px}
+    ul.clean{padding-left:18px;margin:0} ul.clean li{margin:0 0 10px}
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;background:var(--color-surface);box-shadow:var(--shadow);font-size:15px}
+    th,td{padding:14px 16px;border-bottom:1px solid var(--color-border);text-align:left;vertical-align:top} th{background:var(--color-surface-2);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+    tr:last-child td{border-bottom:none}.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--color-primary) 12%, var(--color-surface));color:var(--color-primary);font-size:12px;font-weight:700;letter-spacing:.04em}
+    .foot{padding:42px 0 70px;color:var(--color-muted);font-size:14px}.small{font-size:14px;color:var(--color-muted)}
+    .note{border-left:4px solid var(--color-accent)}
+    .pdf-btn{display:inline-block;margin-top:10px;text-decoration:none;padding:12px 16px;border-radius:999px;background:var(--color-primary);color:#fff;font-weight:600}
+    @media (max-width: 920px){.hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}.navlinks{display:none}.hero{padding-top:48px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><div class="logo">S</div><div>Saamaka Rice Brief</div></div>
+        <div class="navlinks">
+          <a href="#context">Context</a>
+          <a href="#blindspots">Blind spots</a>
+          <a href="#rijst">Rijstsoorten</a>
+          <a href="#nutri">Nutri-score</a>
+          <a href="#aanpak">Aanpak</a>
+        </div>
+        <button class="toggle" data-theme-toggle aria-label="Wissel thema">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Presentatie-app voor relevante partijen</div>
+      <h1>Marron rijst, nutrition scoring en strategische blind spots</h1>
+      <p class="lead">Deze app bundelt de bestuurlijke analyse met een aanvullend overzicht van Surinaamse rijstsoorten, Marron rijstsoorten en een tabel met bekende Nutri-Score of nutritionele gegevens, voor zover publiek verifieerbaar.</p>
+      <div class="hero-grid">
+        <div class="card">
+          <span class="tag">Kernstelling</span>
+          <p>De vraag om een nutrition score op te zetten lijkt technisch, maar werkt in de praktijk als een governance-vraagstuk: wie definieert de norm, wie levert de data, wie bezit de kennis en wie profiteert van de waardeketen?</p>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="metric">136</div><div class="metric-label">Marron variëteiten genetisch vergeleken</div></div>
+          <div class="card"><div class="metric">~100</div><div class="metric-label">Geïnterviewde vrouwen in het veldwerk</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="context">
+    <div class="wrap">
+      <h2 class="section-title">Context</h2>
+      <p class="section-intro">Onderzoek van Wageningen University & Research en Naturalis beschrijft Marron rijst als een historisch en genetisch divers systeem dat over eeuwen heen is opgebouwd in Suriname en Frans-Guyana, met sterke rol van vrouwen in teelt, selectie en kennisoverdracht.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Historische diepte</h3><p>Marrongemeenschappen verbouwen al eeuwen rijst in het binnenland. De genetische en etnobotanische analyses koppelen die rijst aan 350 jaar koloniale geschiedenis.</p></div>
+        <div class="card"><h3>Vrouwelijke kennisdragers</h3><p>Traditioneel zijn vrouwen verantwoordelijk voor de teelt. Veel variëteiten dragen namen van vrouwen of verwijzen naar voorouders en ontsnappingsverhalen.</p></div>
+        <div class="card"><h3>Ecologische veerkracht</h3><p>Het systeem steunt op diversiteit van variëteiten, lokale selectie en teelt zonder pesticiden of kunstmest, wat juist in klimaatonzekere context relevant is.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blindspots">
+    <div class="wrap">
+      <h2 class="section-title">Blind spots</h2>
+      <div class="grid-2">
+        <div class="card note">
+          <h3>Wat de Marrongemeenschap mogelijk niet direct ziet</h3>
+          <ul class="clean">
+            <li>Dat een nutrition score niet neutraal is, maar een instrument waarmee externe partijen standaarden en markttoegang kunnen sturen.</li>
+            <li>Dat kennisextractie kan plaatsvinden zonder eerlijk voordeel voor de gemeenschap, wanneer zaden, data en verhalen eerst worden geïnventariseerd en daarna extern gevaloriseerd.</li>
+            <li>Dat de echte machtsvraag niet alleen om gezondheid draait, maar om eigendom van classificatie, data, labels en exportkaders.</li>
+            <li>Dat “hulp” vaak voorwaarden verbergt: standaardisering, productselectie, vereenvoudiging van biodiversiteit en institutionele afhankelijkheid.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Waarom dit bestuurlijk gevoelig is</h3>
+          <ul class="clean">
+            <li>Nutri-Score is een productvergelijkingslogo dat werkt via een vast algoritme op nutritionele samenstelling, niet via cultureel erfgoed of agrarische rechtvaardigheid.</li>
+            <li>Dezelfde overheid die om participatie vraagt, weet vaak dat juist de technische en juridische infrastructuur voor scoring, validatie en markttoepassing in de gemeenschap ontbreekt.</li>
+            <li>Wanneer de gemeenschap eerst data levert en pas later over rechten spreekt, verschuift de onderhandelingsmacht al vroeg weg van lokale producenten.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rijst">
+    <div class="wrap">
+      <h2 class="section-title">Overzicht rijstsoorten</h2>
+      <p class="section-intro">De tabel hieronder onderscheidt brede Surinaamse rijstcategorieën van specifiek als Marron bekendstaande rijstsoorten of -lijnen. Het overzicht combineert historische en etnobotanische informatie; voor vele lokale landrassen bestaan geen publiek gestandaardiseerde commerciële productsheets.</p>
+      <table>
+        <thead>
+          <tr><th>Rijstsoort / categorie</th><th>Context in Suriname</th><th>Bekend als Marron rijstsoort?</th><th>Opmerking</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Zwarte rijst / African rice</td><td>Wordt nog geteeld in veel Marrondorpen, vooral voor voorouderceremonies</td><td>Ja</td><td>In Naturalis omschreven als inheemse Afrikaanse rijst die binnen Marrongemeenschappen blijft voortleven.</td></tr>
+          <tr><td>Saamaka alisi / matu alisi / heygron alesi</td><td>Lokale benaming voor Marron rijst in Saamaka context</td><td>Ja</td><td>Publieke berichtgeving noemt deze soort expliciet als Marron-rijst met historische en culturele waarde.</td></tr>
+          <tr><td>alisi Seei</td><td>Variëteit genoemd naar een voorouderlijke vrouw</td><td>Ja</td><td>Door etnobotanisch onderzoek aangehaald als voorbeeld van naamgeving binnen vrouwenkennis.</td></tr>
+          <tr><td>Javanese-linked long husk varieties</td><td>Verbonden aan migratie van Javaanse contractarbeiders naar Suriname</td><td>Gedeeltelijk / in Marron systemen opgenomen</td><td>Genetische sporen wijzen op opname in Marron teeltsystemen.</td></tr>
+          <tr><td>Rexora-descendant varieties</td><td>Afstammelingen van Amerikaanse Rexora-lijn; zak zou in 1936 naar Marrons zijn gestuurd</td><td>Gedeeltelijk / in Marron systemen opgenomen</td><td>Laat zien dat Marron rijstsystemen ook externe lijnen opnemen en lokaal herwerken.</td></tr>
+          <tr><td>Hmong rice</td><td>Via uitwisseling met Hmong in Frans-Guyana in de regio terechtgekomen</td><td>Gedeeltelijk / in Marron systemen opgenomen</td><td>Opgenomen in lokale teelt door uitwisseling, niet oorspronkelijk Marron.</td></tr>
+          <tr><td>Commerciële witte Surinaamse rijst</td><td>Algemene markt- en consumptierijst in Suriname</td><td>Nee</td><td>Publiek beschikbare voedingsdata bestaan, maar er is hier geen specifieke lokale landrasidentificatie.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="nutri">
+    <div class="wrap">
+      <h2 class="section-title">Nutri-Score en nutritionele data</h2>
+      <p class="section-intro">RIVM legt uit dat Nutri-Score een productscore is op basis van negatieve en positieve nutritionele componenten en dat bedrijven de score berekenen met een officiële tool. Voor de meeste Marron rijstlandrassen zijn publiek geverifieerde Nutri-Score-registraties niet eenvoudig vindbaar; daarom is hieronder alleen opgenomen wat publiek verifieerbaar is.</p>
+      <table>
+        <thead>
+          <tr><th>Soort / product</th><th>Bekende publieke nutritionele info</th><th>Bekende publieke Nutri-Score</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Surinaamse rijst, bereid (algemene databasevermelding)</td><td>Per 1 kop bereid: 204 kcal, 44.08 g koolhydraten, 4.20 g eiwit, 0.44 g vet</td><td>Niet publiek bevestigd in bron</td><td>Alleen voedingswaarde publiek zichtbaar</td></tr>
+          <tr><td>Zwarte Marron rijst / African rice</td><td>Geen gestandaardiseerde publieke productsheet in geraadpleegde bronnen</td><td>Niet publiek bevestigd</td><td>Onbekend</td></tr>
+          <tr><td>Saamaka alisi / matu alisi / heygron alesi</td><td>Publieke berichtgeving noemt de soort biologisch geteeld en ‘gezonder’, maar zonder volledige gestandaardiseerde voedingsmatrix</td><td>Niet publiek bevestigd</td><td>Onbekend</td></tr>
+          <tr><td>alisi Seei</td><td>Geen publieke gestandaardiseerde nutritionele dataset gevonden</td><td>Niet publiek bevestigd</td><td>Onbekend</td></tr>
+          <tr><td>Javanese-linked, Rexora-descendant en Hmong lijnen in Marron systemen</td><td>Geen publieke afzonderlijke nutritionele sheets gevonden</td><td>Niet publiek bevestigd</td><td>Onbekend</td></tr>
+        </tbody>
+      </table>
+      <div class="card" style="margin-top:24px">
+        <h3>Belangrijke methodische noot</h3>
+        <p>Een nutrition score voor traditionele rijstsoorten vereist eerst betrouwbare productspecificaties per variëteit, inclusief representatieve analyses van energie, suikers, vezels, eiwit, zout en andere relevante componenten. Zonder die basis dreigt scoring een politiek label te worden in plaats van een wetenschappelijk robuust instrument.</p>
+        <a class="pdf-btn" href="assets/marron-rijst-rapport.pdf" target="_blank" rel="noopener noreferrer">Open PDF-versie</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="aanpak">
+    <div class="wrap">
+      <h2 class="section-title">Aanbevolen aanpak</h2>
+      <div class="grid-3">
+        <div class="card"><h3>1. Eerst rechten</h3><p>Leg benefit sharing, datatoegang, intellectuele rechten en vertegenwoordiging vast vóórdat nutritionele inventarisatie begint.</p></div>
+        <div class="card"><h3>2. Dan wetenschap</h3><p>Voer per rijstsoort laboratoriumanalyses uit met transparante methodologie en onafhankelijke validatie.</p></div>
+        <div class="card"><h3>3. Dan pas scoring</h3><p>Kies pas na consensus of Nutri-Score, een lokaal raamwerk of een erfgoed-plus-voedingsmodel het juiste instrument is.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Bronbasis voor deze app: Naturalis/Wageningen etnobotanisch en genetisch onderzoek naar Marron rijst; RIVM-uitleg over Nutri-Score; publieke nutritionele databasevermelding voor Surinaamse rijst. Deze app is bedoeld als presentatielaag en bestuurlijk discussiestuk, niet als vervanging van laboratoriumvalidatie.</p>
+      <p class="small">Bestanden inbegrepen: interactieve app + PDF-versie.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const btn=document.querySelector('[data-theme-toggle]');
+      const root=document.documentElement;
+      let mode=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme',mode);
+      btn.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';root.setAttribute('data-theme',mode);});
+    })();
+  </script>
+</body>
+</html>
